@@ -124,7 +124,7 @@ def set_all_location_rules(world: LethalCrisisWorld):
         world.set_rule(world.get_location(rank), HAS_FAST_ASSAULT)
 
     screen_clear_ranks = [
-        rank_location_name(8, "A"),
+        rank_location_name(8, "S"),
         rank_location_name(10, "C"),
     ]
     for rank in screen_clear_ranks:

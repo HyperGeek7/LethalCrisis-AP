@@ -1,4 +1,4 @@
-AP_DEBUG = true
+AP_DEBUG = false
 
 GOAL_LOCATION = 255
 
