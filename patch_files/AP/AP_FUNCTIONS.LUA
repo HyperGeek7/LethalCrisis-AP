@@ -66,16 +66,27 @@ function process_ap_message(msg)
                 break
             end
         end
-        if Clearstage == 16 then
+        if Clearstage >= 16 then
             if save.local_stage_unlock_count + save.remote_stage_unlock_count >= 1 then
                 Clearstage = Clearstage + 1
             end
             if save.local_stage_unlock_count + save.remote_stage_unlock_count >= 2 then
-                -- Clearstage = Clearstage + 1
-                Clearstage = 25
+                Clearstage = Clearstage + 1
             end
         end
+        if Clearstage >= 18 then
+            for i = 18, 25 do
+                local d_rank = (i * 10) + 5
+                if save.StageRank[d_rank] == 2 and Clearstage == i then
+                    Clearstage = Clearstage + 1
+                else
+                    break
+                end
+            end
+        end
+
         save.Clearstage = Clearstage
+        debug_write("Clear stage: "..Clearstage)
     elseif msg['type'] == 'ItemsReceived' then
         local previous_remote_unlocks = save.remote_stage_unlock_count
         save.remote_stage_unlock_count = 0

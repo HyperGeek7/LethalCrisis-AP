@@ -59,8 +59,6 @@ function ap_OnStep()
     -- it always thinks you have free access to them.
     if save.Clearstage < 10 then
         save.Cleargame = 0
-    elseif save.Clearstage <= 17 then
-        save.Cleargame = 1
     else
         save.Cleargame = 2
     end
