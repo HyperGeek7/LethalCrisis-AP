@@ -90,12 +90,14 @@ function process_ap_message(msg)
     elseif msg['type'] == 'ItemsReceived' then
         local previous_remote_unlocks = save.remote_stage_unlock_count
         save.remote_stage_unlock_count = 0
+        local lifeIncrease = 0
+        local energyIncrease = 0
         for item,count in pairs(msg['items']) do
             local item = tonumber(item)
             if type(item) == "nil" then
                 item = 0
             end
-            
+
             if item > 0 then
                 if not save.Getapplication[item] or save.Getapplication[item] == 0 then
                     table.insert(PENDING_AP_NOTIFICATIONS, item)
@@ -115,18 +117,20 @@ function process_ap_message(msg)
                     table.insert(PENDING_AP_NOTIFICATIONS, item)
                 end
                 if item == -1 then
-                    save.MaxLife = save.MaxLife + (new_stat_ups * 50)
+                    lifeIncrease = lifeIncrease + (count * 50)
                 elseif item == -2 then
-                    save.MaxLife = save.MaxLife + (new_stat_ups * 100)
+                    lifeIncrease = lifeIncrease + (count * 100)
                 elseif item == -3 then
-                    save.MaxLife = save.MaxLife + (new_stat_ups * 200)
+                    lifeIncrease = lifeIncrease + (count * 200)
                 elseif item == -11 then
-                    save.MaxEnergy = save.MaxEnergy + (new_stat_ups * 50)
+                    energyIncrease = energyIncrease + (count * 50)
                 elseif item == -12 then
-                    save.MaxEnergy = save.MaxEnergy + (new_stat_ups * 100)
+                    energyIncrease = energyIncrease + (count * 100)
                 elseif item == -13 then
-                    save.MaxEnergy = save.MaxEnergy + (new_stat_ups * 200)
+                    energyIncrease = energyIncrease + (count * 200)
                 end
+                save.MaxLife = 1000 + lifeIncrease
+                save.MaxEnergy = 1000 + energyIncrease
                 save.stat_ups_received[item] = count
             end
         end
