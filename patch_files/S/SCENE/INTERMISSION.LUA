@@ -748,6 +748,9 @@ function intermission_OnStep()
         OrderStage = {}
         local r2_49 = save.Clearstage
         local r2_50, r2_51, r2_52, r2_53, r2_54, r2_55, r2_56, r2_57, r2_58, r2_59, r2_60, r2_61, r2_62, r2_63
+        for r2_75 = 1, 25 do
+            OrderStage[r2_75] = r2_75
+        end
         if r2_49 >= 10 and save.Clearstage <= 16 and save.Cleargame == 0 then
             if r2_45 < 10 or r2_45 > 16 then
                 StartStage = 10
@@ -760,9 +763,11 @@ function intermission_OnStep()
             NumStage = r2_64 - 9
             local r2_65 = 1
             local r2_66 = save.Clearstage
+            --[[
             for r2_67 = r2_65, r2_66 - 9 do
                 OrderStage[r2_67] = 9 + r2_67
             end
+            ]]
         else
             local r2_68 = save.Clearstage
 
@@ -773,17 +778,21 @@ function intermission_OnStep()
             r2_62 = StartStage
             r2_63 = 1
             NumStage = save.Clearstage
-            for r2_75 = 1, 7 do
+            --[[
+            for r2_75 = 1, 25 do
                 OrderStage[r2_75] = r2_75
             end
+            
             OrderStage[8] = 17
             for r2_76 = 9, 17 do
                 OrderStage[r2_76] = r2_76 - 1
             end
             for r2_77 = 18, 25 do
                 OrderStage[r2_77] = r2_77
-            end
+            end 
+            ]] 
         end
+
         r2_62 = r2_62
         r2_63 = r2_63
         local r2_78 = r2_62 - r2_63 + 1
@@ -968,31 +977,68 @@ function intermission_OnStep()
         A.StageNumTEN = {}
         A.StageNumB = {}
         A.StageName = {}
-        if save.Clearstage <= 9 then
+        --if save.Clearstage <= 9 then
             for r2_113 = 1, save.Clearstage do
                 A.Bar_Stage[r2_113] = createActor(G.In_Bar.M_Gray, 90, 55 + 30 * r2_113, LAYER_BAR)
                 addMover(A.Bar_Stage[r2_113], -1, 1, MOVER_SETZOOM, 1.4, 1)
                 A.Stage[r2_113] = createActor(G.In_Text.Set[10], 27, 50 + 30 * r2_113, LAYER_BAR)
-                A.StageNum[r2_113] = createActor(G.In_Text.Set[11 + r2_113], 50, 48 + 30 * r2_113, LAYER_BAR)
+                --A.StageNum[r2_113] = createActor(G.In_Text.Set[11 + r2_113], 50, 48 + 30 * r2_113, LAYER_BAR)
                 A.StageName[r2_113] = createActor(G.In_Name.Stage[r2_113], 180, 51 + 30 * r2_113, LAYER_BAR)
-            end
-            local r2_114 = MOVER_SETFACE
-            addMover(A.Bar_Stage[1], -1, 1, r2_114, G.In_Bar.M[1])
-            if save.Clearstage == 9 then
-                for r2_115 = 1, 8 do
-                    if save.StageRank[5 + 10 * r2_115] ~= 2 then
-                        Stage9Check = 1
-                    end
-                    if save.StageRank[4 + 10 * r2_115] ~= 2 then
-                        Stage9Check = 1
+                local r2_114 = MOVER_SETFACE
+                addMover(A.Bar_Stage[1], -1, 1, r2_114, G.In_Bar.M[1])
+                if save.Clearstage == 9 then
+                    for r2_115 = 1, 8 do
+                        if save.StageRank[5 + 10 * r2_115] ~= 2 then
+                            Stage9Check = 1
+                        end
+                        if save.StageRank[4 + 10 * r2_115] ~= 2 then
+                            Stage9Check = 1
+                        end
                     end
                 end
-                if Stage9Check == 1 then
-                    addMover(A.Stage[9], -1, 1, MOVER_SETCOLOR, 255, 150, 150)
-                    addMover(A.StageNum[9], -1, 1, MOVER_SETCOLOR, 255, 150, 150)
-                    addMover(A.StageName[9], -1, 1, MOVER_SETCOLOR, 255, 150, 150)
+                if r2_113 == 17 then
+                    --A.Bar_Stage[17] = createActor(G.In_Bar.M_Gray, 90, 295, LAYER_BAR)
+                    --addMover(A.Bar_Stage[17], -1, 1, MOVER_SETZOOM, 1.4, 1)
+                    --A.Stage[17] = createActor(G.In_Text.Set[10], 27, 290, LAYER_BAR)
+                    A.StageNum[17] = createActor(G.In_Text.Set[18], 50, 48 + 30 * (r2_113), LAYER_BAR)
+                    --A.StageName[17] = createActor(G.In_Name.Stage[17], 180, 291, LAYER_BAR)
+                    A.StageNumB[17] = createActor(G.In_Text.Set[24], 63, 48 + 30 * (r2_113), LAYER_BAR)
+                elseif r2_113 >= 18 then
+                    A.StageNumTEN[r2_113] = createActor(G.In_Text.Set[12], 46, 48 + 30 * (r2_113), LAYER_BAR)
+                    A.StageNum[r2_113] = createActor(G.In_Text.Set[11 + r2_113 - 18], 54, 48 + 30 * (r2_113), LAYER_BAR)
+                    A.StageNumB[r2_113] = createActor(G.In_Text.Set[24], 63, 48 + 30 * r2_113, LAYER_BAR)
+                elseif r2_113 >= 10 then
+                    A.StageNumTEN[r2_113] = createActor(G.In_Text.Set[12], 46, 48 + 30 * (r2_113), LAYER_BAR)
+                    A.StageNum[r2_113] = createActor(G.In_Text.Set[11 + r2_113 - 10], 54, 48 + 30 * (r2_113), LAYER_BAR)
+                    
+                else
+                    A.StageNum[r2_113] = createActor(G.In_Text.Set[11 + r2_113], 50, 48 + 30 * (r2_113), LAYER_BAR)
                 end
             end
+            if Stage9Check == 1 then
+                addMover(A.Stage[9], -1, 1, MOVER_SETCOLOR, 255, 150, 150)
+                addMover(A.StageNum[9], -1, 1, MOVER_SETCOLOR, 255, 150, 150)
+                addMover(A.StageName[9], -1, 1, MOVER_SETCOLOR, 255, 150, 150)
+            end
+
+            --[[
+            for r2_131 = 12, 16 do
+                addMover(A.Bar_Stage[r2_131], -1, 1, MOVER_SETALPHA, 0)
+                addMover(A.Stage[r2_131], -1, 1, MOVER_SETALPHA, 0)
+                addMover(A.StageNumTEN[r2_131], -1, 1, MOVER_SETALPHA, 0)
+                addMover(A.StageNum[r2_131], -1, 1, MOVER_SETALPHA, 0)
+                addMover(A.StageName[r2_131], -1, 1, MOVER_SETALPHA, 0)
+            end
+            for r2_132 = 18, 25 do
+                addMover(A.Bar_Stage[r2_132], -1, 1, MOVER_SETALPHA, 0)
+                addMover(A.Stage[r2_132], -1, 1, MOVER_SETALPHA, 0)
+                addMover(A.StageNumTEN[r2_132], -1, 1, MOVER_SETALPHA, 0)
+                addMover(A.StageNum[r2_132], -1, 1, MOVER_SETALPHA, 0)
+                addMover(A.StageNumB[r2_132], -1, 1, MOVER_SETALPHA, 0)
+                addMover(A.StageName[r2_132], -1, 1, MOVER_SETALPHA, 0)
+            end
+            ]]
+        --[[
         end
         local r2_116 = save.Clearstage
         if r2_116 >= 10 and save.Clearstage <= 16 and save.Cleargame == 0 then
@@ -1030,7 +1076,6 @@ function intermission_OnStep()
                 addMover(A.StageName[r2_121], -1, 1, MOVER_SETALPHA, 0)
             end
         end
-        --[[
         if save.Clearstage == 17 then
             for r2_122 = 1, 7 do
                 A.Bar_Stage[r2_122] = createActor(G.In_Bar.M_Gray, 90, 55 + 30 * r2_122, LAYER_BAR)
@@ -1065,7 +1110,6 @@ function intermission_OnStep()
                 addMover(A.StageName[r2_124], -1, 1, MOVER_SETALPHA, 0)
             end
         end
-        ]]
         local r2_125 = save.Clearstage
         if r2_125 >= 16 and save.Clearstage <= 25 then
             NumStage = save.Clearstage
@@ -1120,6 +1164,7 @@ function intermission_OnStep()
                 addMover(A.StageName[r2_132], -1, 1, MOVER_SETALPHA, 0)
             end
         end
+        ]]
         if r2_108 ~= r2_63 then
             ChoisDeep1 = r2_108 - r2_63 + 1
             local r2_133 = NumStage
