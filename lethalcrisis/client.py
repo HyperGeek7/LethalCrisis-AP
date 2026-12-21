@@ -80,7 +80,7 @@ class LethalCrisisContext(CommonContext):
                 else:
                     player_name = self.player_names[location.player]
                     item_name = self.item_names.lookup_in_slot(location.item, location.player)
-                    location_rewards[location.location - LC_LOC_BASE] = f"{player_name}'s {item_name}"
+                    location_rewards[location.location - LC_LOC_BASE] = f"{player_name}'s {item_name}".replace('"', '')
             logger.debug(location_rewards)
             location_data = {"type": "LocationInfo", "locations": location_rewards}
             self.welcome_packet.append(location_data)
