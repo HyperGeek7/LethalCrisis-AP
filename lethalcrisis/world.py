@@ -51,6 +51,9 @@ class LethalCrisisWorld(World):
             "starting_assault": items.ITEM_NAME_TO_ID[self.starting_assault] - items.LC_ITEM_BASE,
             "starting_shot": items.ITEM_NAME_TO_ID[self.starting_shot] - items.LC_ITEM_BASE,
             "starting_charge": items.ITEM_NAME_TO_ID[self.starting_charge] - items.LC_ITEM_BASE,
+            "goal_rank": self.options.goal.value,
+            "applications_at_max_level": self.options.applications_at_max_level.value,
+            "seed_name": self.multiworld.seed_name,
         }
 
     def create_item(self, name: str):

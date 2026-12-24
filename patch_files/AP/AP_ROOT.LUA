@@ -1,5 +1,6 @@
 AP_DEBUG = false
-
+AP_CONNECTED = false
+AP_SEED = ""
 GOAL_LOCATION = 255
 
 -- Using a table as a queue sounds like a recipe for inefficiency.
@@ -23,8 +24,7 @@ G.AP_Text = loadGraphic("ap/gfx/ap_text.png")
 G.AP_Connected = loadGraphic("ap/gfx/ap_icon_sm.png")
 G.AP_Disconnected = loadGraphic("ap/gfx/ap_icon_sm_gray.png")
 
-AP_STROKE_FONT = createTextFont("Arial", 25, false, false)
-AP_FONT = createTextFont("Arial", 24, false, false)
+AP_FONT = createTextFont("Tahoma", 24, false, false)
 
 JSON = require "json"
 debug_write("json.lua loaded")

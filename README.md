@@ -1,7 +1,7 @@
 # Lethal Crisis APWorld
 A very early stab at implementing a Lethal Crisis APWorld. This has been tested against the Steam release of Lethal Crisis, but it should work just fine against the physical or DLSite releases, assuming they're fully patched. It also installs cleanly on top of an English-patched install of Lethal Crisis, although the reverse is not true.
 
-**This is early in development. It's fully playable, but be prepared to cheat in stage or item unlocks if you get stuck. Report any problems you run into in the Issues tab of the repo.**
+**This is early in development. It's fully playable, but be prepared to cheat in stage or item unlocks if you get stuck. Report any problems you run into in the Issues tab of the repo or the thread on the Archipelago discord.**
 
 This repo is actually four repos in a trenchcoat:
 - `patch_files` contains the modified lua files that must be injected into Lethal Crisis to let it talk to the AP client.
@@ -10,7 +10,7 @@ This repo is actually four repos in a trenchcoat:
 - `lethalcrisis` contains the apworld itself.
 
 ## Setup
-- **Back up your save files if you want to keep them.** These are in the `save` folder under your Lethal Crisis install. The AP patch cannot differentiate between "normal" save files and ones associated with an AP game, and it will bork your save data if you accidentally load it.
+- **Back up your save files if you want to keep them.** These are in the `save` folder under your Lethal Crisis install. The AP patch _should_ make its own save files per-seed, but it's always worth having a backup plan.
     - In addition, an issue with Lethal Crisis's Steam implementation means that verifying game files also blasts your saves. This patch makes a backup such that you shouldn't _need_ to do this to get back to a vanilla install, but it's an easy mistake to make if you're running on autopilot.
 - If you intend to install the English patch and haven't done it already, do that first. The AP patch can be applied on top of the English patch, but the English patch cannot be applied on top of the AP patch.
 - Grab `lethal-crisis-ap.zip` from the releases page.
@@ -23,14 +23,14 @@ This repo is actually four repos in a trenchcoat:
 - Launch the AP client **before** starting Lethal Crisis itself.
 - Enter your connection details and player name as usual.
 - Start Lethal Crisis.
-- When you arrive at the title screen, a line reading "Lethal Crisis has connected!" should appear in the client. Once you see this, you are free to start a new file in Lethal Crisis and begin playing.
+- A gray Archipelago logo should appear in the bottom-right corner of the game on launching. If it does not, double-check that the patch has applied successfully.
+- Within a couple of seconds of reaching the title screen, the Archipelago logo should change to full color. This indicates that you are connected and ready to play!
 
 ## Uninstalling
 The patcher backs up your original `Lethal Crisis.p` as `Lethal Crisis.p.vanilla` in your Lethal Crisis folder. Simply delete `Lethal Crisis.p` and rename `Lethal Crisis.p.vanilla` to take its place.
 
 ## Known issues, limitations, and to-dos.
 - The exact way AP Items were implemented means that all application descriptions use the English translations, even if the rest of the game is in Japanese. This can probably be detected and worked around with a separate TEXT_APMESSAGE.LUA file for JP, but for this pass I figure that odds are good anyone playing this rando speaks English.
-- The only goal available right now is getting stage 17B's D rank and achieving the true ending. Earlier objectives (e.g., getting 16's D rank, the normal ending) should be doable, but they're not yet implemented.
 - Logic definitely needs some help. I have little doubt I've left some ranks with default handling that really want a more specific pool of applications or stat limiters. Conversely, I've probably put logic on some ranks that's stricter than they actually warrant. It'll need some dialing in.
 - Life and energy maxes don't update mid-stage, which is a limitation of the engine. Similarly, stage and application unlocks are flaky while in the intermission screen.
 - The results screen can be behave a little strangely if you happen to get a location unlock the screen would have revealed while the screen is already up. This is most noticeable with the auto-release when you clear your goal.

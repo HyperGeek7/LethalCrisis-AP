@@ -88,21 +88,21 @@ def connect_regions(world: LethalCrisisWorld) -> None:
     intermission.connect(stage1, "Start Stage 1")
 
     for stage_num in range(2, 9):
-        _ = intermission.connect(
+        intermission.connect(
             world.get_region(f"Stage {stage_num}"), f"Start Stage {stage_num}", Has(f"Stage {stage_num - 1}-D Clear")
         )
 
-    # Stage 9 is special. Maybe.
+    # Stage 9 is special
     # Under normal play, you must have the C ranks from stages 1 - 8 to get into stage 9.
-    # I'm unsure if setting the GameClear flag removes this restriction, but we'll
-    # leave the requirement in logic regardless.
+    # We could potentially make this an option now that I can edit the intermission screen,
+    # but it's not yet.
     stage9 = world.get_region("Stage 9")
-    _ = intermission.connect(
+    intermission.connect(
         stage9, "Start Stage 9", HasAll("Stage 8-D Clear", *(f"Stage {stage}-C Clear" for stage in range(1, 9)))
     )
 
     for stage_num in range(10, 16):
-        _ = intermission.connect(
+        intermission.connect(
             world.get_region(f"Stage {stage_num}"), f"Start Stage {stage_num}", Has(f"Stage {stage_num - 1}-D Clear")
         )
 
@@ -110,20 +110,20 @@ def connect_regions(world: LethalCrisisWorld) -> None:
     # You can *technically* do stage 16 without Applica, and, indeed, this is required for
     # the S rank. But I don't want the rando to expect me to get any of the other ranks without
     # her as backup, so I'm making her required.
-    _ = intermission.connect(world.get_region(f"Stage 16"), "Start Stage 16", HasAll("Stage 15-D Clear", names.applica))
+    intermission.connect(world.get_region("Stage 16"), "Start Stage 16", HasAll("Stage 15-D Clear", names.applica))
 
     # 7B and 10B are oddballs in that they require specific items in addition all "normal" D-ranks.
     normal_d_ranks = [f"Stage {stage_num}-D Clear" for stage_num in range(1, 17)]
 
     stage7B = world.get_region("Stage 7B")
-    _ = intermission.connect(
+    intermission.connect(
         stage7B, "Start Stage 7B", HasAll(*normal_d_ranks) & HasAny(names.unlock_7b, names.unlock_10b)
     )
 
     stage10B = world.get_region("Stage 10B")
-    _ = intermission.connect(stage10B, "Start Stage 10B", HasAll(names.unlock_7b, names.unlock_10b, *normal_d_ranks))
+    intermission.connect(stage10B, "Start Stage 10B", HasAll(names.unlock_7b, names.unlock_10b, *normal_d_ranks))
 
     for stage_num in range(11, 18):
-        _ = intermission.connect(
+        intermission.connect(
             world.get_region(f"Stage {stage_num}B"), f"Start Stage {stage_num}B", Has(f"Stage {stage_num - 1}B-D Clear")
         )

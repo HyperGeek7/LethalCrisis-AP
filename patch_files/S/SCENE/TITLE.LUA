@@ -256,6 +256,10 @@ function title_OnStep()
             end
         end
         if BUTTON_TRIGAtime == 1 then
+            if not AP_CONNECTED and TitleChois ~= 4 then
+                playSound(S.Cansel)
+                return
+            end
             BUTTON_TRIGAtime = BUTTON_TRIGAtime + 1
             A.Feedblack = createActor(G.Ef_Black, 320, 240, LAYER_FEED)
             addMover(A.Feedblack, -1, 1, MOVER_SETALPHA, 0)

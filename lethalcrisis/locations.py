@@ -15,7 +15,7 @@ LC_LOC_BASE = 167512000
 LOCATION_NAME_TO_ID: dict[str, int] = {}
 
 
-def rank_location_name(stage: str | int, rank: str):
+def rank_location_name(stage: str | int, rank: str) -> str:
     return f"Stage {stage} Rank {rank}"
 
 

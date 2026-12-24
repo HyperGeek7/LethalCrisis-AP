@@ -159,6 +159,9 @@ all_items = blades | assaults | shots | charges | customs | stat_ups | stage_unl
 
 ITEM_NAME_TO_ID: dict[str, int] = {k: v.code + LC_ITEM_BASE for k, v in all_items.items()}
 
+CONDITIONAL_PROGRESSION = (
+    names.free_vernier, names.dreitraf, names.s_full_auto, names.strider, names.throw_dagger, names.lock_circle
+)
 
 def get_random_filler_item_name(world: LethalCrisisWorld):
     # There's potential for traps in this world,
@@ -168,7 +171,10 @@ def get_random_filler_item_name(world: LethalCrisisWorld):
 
 def create_item_with_correct_classification(world: LethalCrisisWorld, name: str):
     item = all_items[name]
-    return LethalCrisisItem(name, item.classification, item.code + LC_ITEM_BASE, world.player)
+    item_classification = item.classification
+    if world.options.ugs_safety_rules and name in CONDITIONAL_PROGRESSION:
+        item_classification = ItemClassification.progression_deprioritized_skip_balancing
+    return LethalCrisisItem(name, item_classification, item.code + LC_ITEM_BASE, world.player)
 
 
 def create_all_items(world: LethalCrisisWorld, starting_gear: list[str]):

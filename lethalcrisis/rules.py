@@ -36,14 +36,6 @@ HAS_FAST_ASSAULT = HasAny(names.silpheed, names.aura_assault, names.sharpness, n
 # the ranks I've assigned this rule to, but it makes them a bit more feasible.
 HAS_SCREEN_CLEAR = HasAny(names.nova, names.stgb)
 
-# TODO: In my experience, 10-A basically requires some fiddly offscreen aiming to kill a
-# high up block without jumping. Screen clear would handle this, and I've used 7-Way to
-# get it in the past. Southern Cross or Ghost Fluerette _might_ let you make up enough
-# horizontal speed to just jump for it anyways.
-# Point is, there should probably be _some_ logic around that check, but I'm not sure
-# what to actually make it.
-
-
 def set_all_rules(world: LethalCrisisWorld):
     set_all_location_rules(world)
     set_completion_condition(world)
@@ -61,9 +53,6 @@ def set_all_location_rules(world: LethalCrisisWorld):
 
     # These ranks require a chain greater than 100.
     # We should ensure access to one of the weapons that makes this feasible.
-    # Consider adding a similar rule to score ranks?
-    # Chains are by far the easiest way to build up a high score,
-    # but generally not the *only* way.
     chain_ranks = [
         rank_location_name("4", "S"),
         rank_location_name("8", "C"),
@@ -77,6 +66,29 @@ def set_all_location_rules(world: LethalCrisisWorld):
         rank_location_name("16B", "A"),
         rank_location_name("17B", "B"),
     ]
+
+    if world.options.score_ranks_require_chain:
+        # These are all the ranks that require gaining a max score.
+        # Some of them are easily achievable even without a chaining
+        # weapon (1-C being the most obvious), but I'm not going to make
+        # that judgment call on this pass. If you turn the option on,
+        # it makes all score ranks require a chaining weapon in logic.
+        # Enjoy getting a few out of logic checks for free!
+        score_ranks = [
+            rank_location_name("1", "C"),
+            rank_location_name("2", "B"),
+            rank_location_name("3", "B"),
+            rank_location_name("4", "A"),
+            rank_location_name("5", "A"),
+            rank_location_name("7", "C"),
+            rank_location_name("13", "C"),
+            rank_location_name("14", "C"),
+            rank_location_name("15", "B"),
+            rank_location_name("12B", "A"),
+            rank_location_name("14B", "A"),
+        ]
+
+        chain_ranks.extend(score_ranks)
 
     for rank in chain_ranks:
         world.set_rule(world.get_location(rank), HAS_CHAINING_WEAPON)
@@ -130,6 +142,38 @@ def set_all_location_rules(world: LethalCrisisWorld):
     for rank in screen_clear_ranks:
         world.set_rule(world.get_location(rank), HAS_SCREEN_CLEAR)
 
+    if world.options.ugs_safety_rules:
+        # 10-B (touch the ground fewer than 5 times) requires Free Vernier.
+        world.set_rule(world.get_location(rank_location_name(10, "B")), Has(names.free_vernier))
+
+        # 10-A (clear without assault) requires either a screen clear or 7 Way.
+        # Balancer might also do the trick? I haven't tested how that works against wind.
+        world.set_rule(world.get_location(rank_location_name(10, "A")), HAS_SCREEN_CLEAR | Has(names.seven_way))
+
+        # 13-S (kill Reminisce) does not strictly "require" any specific weapon
+        # but the easiest way to beat it is via Nova spam.
+        world.set_rule(world.get_location(rank_location_name(13, "S")), Has(names.nova))
+
+        # 15-S (keep Applica on the screen) needs Dreitraf.
+        # I know for a fact this is not the only viable strategy, but it's the one I use.
+        world.set_rule(world.get_location(rank_location_name(15, "S")), Has(names.dreitraf))
+
+        # 16-S (no Applica) can almost certainly be done without the "flechette storm" build,
+        # but once again, this is the "me strats" option, so we're enforcing its availability.
+        world.set_rule(
+            world.get_location(rank_location_name(16, "S")),
+            HasAll(names.throw_dagger, names.lock_circle) & HasAny(names.s_full_auto, names.strider),
+        )
+
+        # There should probably be rules governing the B stages as well,
+        # but if you can get there, you can _probably_ beat the game.
+        # Which doesn't help if your world isn't set to auto release,
+        # but that's not how I usually play, so I'm putting it off.
 
 def set_completion_condition(world: LethalCrisisWorld):
-    world.set_completion_rule(Has("Stage 17B-D Clear"))
+    if world.options.goal == world.options.goal.option_normal_end:
+        world.set_completion_rule(Has("Stage 16-D Clear"))
+    elif world.options.goal == world.options.goal.option_true_end:
+        world.set_completion_rule(Has("Stage 17B-D Clear"))
+    elif world.options.goal == world.options.goal.option_clarino_is_dead:
+        world.set_completion_rule(Has("Stage 9-D Clear"))

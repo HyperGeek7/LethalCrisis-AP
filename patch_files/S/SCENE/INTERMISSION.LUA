@@ -3791,11 +3791,11 @@ function intermission_OnStep()
     end
     if TitleChois == 3 and AfterChois == 2 then
         ChoisDeep1 = savesys.RecSaveDataNo
-        loadsave1 = loadFile("save/save1")
+        loadsave1 = loadFile("save/save1"..AP_SEED)
         save1 = deserialize(loadsave1)
-        loadsave2 = loadFile("save/save2")
+        loadsave2 = loadFile("save/save2"..AP_SEED)
         save2 = deserialize(loadsave2)
-        loadsave3 = loadFile("save/save3")
+        loadsave3 = loadFile("save/save3"..AP_SEED)
         save3 = deserialize(loadsave3)
         A.SaveWindow1 = createActor(G.In_Window.Set[1], -320, 130, LAYER_WINDOW)
         A.SaveWindow2 = createActor(G.In_Window.Set[1], -448, 270, LAYER_WINDOW)
@@ -4189,11 +4189,11 @@ function intermission_OnStep()
                 playSound(S.Itemget)
                 save.Check = 1
                 save1 = serialize(save)
-                saveFile("save/save1", save1)
+                saveFile("save/save1"..AP_SEED, save1)
                 if isAlive(A.Nodata1) == true then
                     vanish(A.Nodata1)
                 end
-                loadsave1 = loadFile("save/save1")
+                loadsave1 = loadFile("save/save1"..AP_SEED)
                 save1 = deserialize(loadsave1)
                 if save1.Check == 1 and isAlive(A.file01) == false then
                     A.file01 = createActor(G.In_Text.Set[44], 170, 83, LAYER_TEXT)
@@ -4305,11 +4305,11 @@ function intermission_OnStep()
                 playSound(S.Itemget)
                 save.Check = 1
                 save2 = serialize(save)
-                saveFile("save/save2", save2)
+                saveFile("save/save2"..AP_SEED, save2)
                 if isAlive(A.Nodata2) == true then
                     vanish(A.Nodata2)
                 end
-                loadsave2 = loadFile("save/save2")
+                loadsave2 = loadFile("save/save2"..AP_SEED)
                 save2 = deserialize(loadsave2)
                 if save2.Check == 1 and isAlive(A.file02) == false then
                     A.file02 = createActor(G.In_Text.Set[45], 170, 223, LAYER_TEXT)
@@ -4421,11 +4421,11 @@ function intermission_OnStep()
                 playSound(S.Itemget)
                 save.Check = 1
                 save3 = serialize(save)
-                saveFile("save/save3", save3)
+                saveFile("save/save3"..AP_SEED, save3)
                 if isAlive(A.Nodata3) == true then
                     vanish(A.Nodata3)
                 end
-                loadsave3 = loadFile("save/save3")
+                loadsave3 = loadFile("save/save3"..AP_SEED)
                 save3 = deserialize(loadsave3)
                 if save3.Check == 1 and isAlive(A.file03) == false then
                     A.file03 = createActor(G.In_Text.Set[46], 170, 363, LAYER_TEXT)
@@ -4544,11 +4544,11 @@ function intermission_OnStep()
                 playSound(S.Lifeget)
                 save.Check = 1
                 save1 = serialize(save)
-                saveFile("save/save1", save1)
+                saveFile("save/save1"..AP_SEED, save1)
                 if isAlive(A.Nodata1) == true then
                     vanish(A.Nodata1)
                 end
-                loadsave1 = loadFile("save/save1")
+                loadsave1 = loadFile("save/save1"..AP_SEED)
                 save1 = deserialize(loadsave1)
                 if save1.Check == 1 then
                     if isAlive(A.file01) == false then
@@ -4678,11 +4678,11 @@ function intermission_OnStep()
                 playSound(S.Lifeget)
                 save.Check = 1
                 save2 = serialize(save)
-                saveFile("save/save2", save2)
+                saveFile("save/save2"..AP_SEED, save2)
                 if isAlive(A.Nodata2) == true then
                     vanish(A.Nodata2)
                 end
-                loadsave2 = loadFile("save/save2")
+                loadsave2 = loadFile("save/save2"..AP_SEED)
                 save2 = deserialize(loadsave2)
                 if save2.Check == 1 then
                     if isAlive(A.file02) == false then
@@ -4811,11 +4811,11 @@ function intermission_OnStep()
             if ChoisDeep1 == 3 then
                 save.Check = 1
                 save3 = serialize(save)
-                saveFile("save/save3", save3)
+                saveFile("save/save3"..AP_SEED, save3)
                 if isAlive(A.Nodata3) == true then
                     vanish(A.Nodata3)
                 end
-                loadsave3 = loadFile("save/save3")
+                loadsave3 = loadFile("save/save3"..AP_SEED)
                 save3 = deserialize(loadsave3)
                 if save3.Check == 1 then
                     if isAlive(A.file03) == false then
@@ -5025,11 +5025,11 @@ function intermission_OnStep()
     end
     if TitleChois == 4 and AfterChois == 2 then
         ChoisDeep1 = savesys.RecSaveDataNo
-        loadsave1 = loadFile("save/save1")
+        loadsave1 = loadFile("save/save1"..AP_SEED)
         save1 = deserialize(loadsave1)
-        loadsave2 = loadFile("save/save2")
+        loadsave2 = loadFile("save/save2"..AP_SEED)
         save2 = deserialize(loadsave2)
-        loadsave3 = loadFile("save/save3")
+        loadsave3 = loadFile("save/save3"..AP_SEED)
         save3 = deserialize(loadsave3)
         A.LoadWindow1 = createActor(G.In_Window.Set[1], 960, 130, LAYER_WINDOW)
         A.LoadWindow2 = createActor(G.In_Window.Set[1], 1088, 270, LAYER_WINDOW)
@@ -5465,17 +5465,17 @@ function intermission_OnStep()
             playSound(S.Lifeget)
             if ChoisDeep1 == 1 then
                 playSound(S.Itemget)
-                loadsave1 = loadFile("save/save1")
+                loadsave1 = loadFile("save/save1"..AP_SEED)
                 save = deserialize(loadsave1)
             end
             if ChoisDeep1 == 2 then
                 playSound(S.Itemget)
-                loadsave2 = loadFile("save/save2")
+                loadsave2 = loadFile("save/save2"..AP_SEED)
                 save = deserialize(loadsave2)
             end
             if ChoisDeep1 == 3 then
                 playSound(S.Itemget)
-                loadsave3 = loadFile("save/save3")
+                loadsave3 = loadFile("save/save3"..AP_SEED)
                 save = deserialize(loadsave3)
             end
             vanish(A.YESNOWindow)

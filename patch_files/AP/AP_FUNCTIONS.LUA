@@ -155,6 +155,31 @@ function process_ap_message(msg)
         save.Getapplication[starting_charge] = 1
         save.Setting[4] = starting_charge
 
+        local goal_rank = msg['slot_data']['goal_rank']
+        if goal_rank ~= nil then
+            debug_write("Setting goal to "..goal_rank)
+            GOAL_LOCATION = tonumber(goal_rank)
+        end
+        
+        local max_applications = msg['slot_data']['applications_at_max_level']
+        if max_applications ~= nil and tonumber(max_applications) == 1 then
+            debug_write("UNLIMITED EXP!")
+            save.max_applications = true
+
+            for k, _ in pairs(save.ApplicationEX) do
+                save.ApplicationEX[k] = 999999999
+            end
+
+            for k, _ in pairs(save.ApplicationLV) do
+                save.ApplicationLV[k] = 3
+            end
+        end
+
+        local seed_name = msg['slot_data']['seed_name']
+        if seed_name ~= nil then
+            AP_SEED = seed_name
+        end
+
         -- TODO: This should probably be an option
         -- Reveal all missions:
         for i = 1, 25 do
@@ -206,10 +231,10 @@ end
 
 function create_ap_item_text(item)
     local item_name = AP_NAMES[item]
-    local width = getTextWidth(AP_STROKE_FONT, item_name)
+    local width = getTextWidth(AP_FONT, item_name)
     local text_g = createBlankGraphic(width + 10, 24)
 
-    drawAATextToGraphic(text_g, AP_STROKE_FONT, 4, 0, item_name, 0, 0, 0, 255, false)
+    drawAATextToGraphic(text_g, AP_FONT, 4, 0, item_name, 0, 0, 0, 255, false)
     drawAATextToGraphic(text_g, AP_FONT, 5, 1, item_name, 255, 255, 255, 255, false)
 
     return text_g, width
